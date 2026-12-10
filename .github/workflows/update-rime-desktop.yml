@@ -1,0 +1,90 @@
+name: Update Rime Desktop cask
+
+on:
+  schedule:
+    # Daily at 12:37 Asia/Shanghai.
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rime-desktop
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Fetch official stable release and verify both installers
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release="$(gh api repos/oodzchen/rime-desktop/releases/latest)"
+          version="$(jq -er 'select(.draft == false and .prerelease == false) | .tag_name | ltrimstr("v")' <<<"$release")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          installer="$(mktemp)"
+          trap 'rm -f "$installer"' EXIT
+          for arch in aarch64 x86_64; do
+            name="rime-desktop-v${version}-macos-${arch}.dmg"
+            url="https://github.com/oodzchen/rime-desktop/releases/download/v$version/$name"
+            sha="$(jq -er --arg name "$name" --arg url "$url" '
+              [.assets[] | select(.name == $name and .browser_download_url == $url and .state == "uploaded")]
+              | select(length == 1) | .[0].digest | select(type == "string") | sub("^sha256:"; "")
+              | select(test("^[0-9a-f]{64}$"))
+            ' <<<"$release")" || {
+              echo "::error::Expected one uploaded $name with an official URL and valid SHA256 digest"
+              exit 1
+            }
+            curl --fail --location --silent --show-error --connect-timeout 30 --max-time 600 \
+              --proto '=https' --proto-redir '=https' "$url" --output "$installer"
+            echo "$sha  $installer" | sha256sum --check --strict
+            echo "sha_$arch=$sha" >> "$GITHUB_OUTPUT"
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Update cask definition
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          SHA_ARM: ${{ steps.release.outputs.sha_aarch64 }}
+          SHA_INTEL: ${{ steps.release.outputs.sha_x86_64 }}
+        run: |
+          ruby <<'RUBY'
+          path = "Casks/rime-desktop.rb"
+          content = File.read(path)
+          version_pattern = /^  version "([0-9]+\.[0-9]+\.[0-9]+)"$/
+          arm_pattern = /^  sha256 arm:   "[0-9a-f]{64}",$/
+          intel_pattern = /^         intel: "[0-9a-f]{64}"$/
+          versions = content.scan(version_pattern)
+          abort "Cannot find unique cask version" unless versions.length == 1
+          abort "Cannot find unique ARM checksum" unless content.scan(arm_pattern).length == 1
+          abort "Cannot find unique Intel checksum" unless content.scan(intel_pattern).length == 1
+          version = ENV.fetch("VERSION")
+          exit if Gem::Version.new(version) <= Gem::Version.new(versions.first.first)
+          content.sub!(version_pattern, "  version \"#{version}\"")
+          content.sub!(arm_pattern, "  sha256 arm:   \"#{ENV.fetch("SHA_ARM")}\",")
+          content.sub!(intel_pattern, "         intel: \"#{ENV.fetch("SHA_INTEL")}\"")
+          File.write(path, content)
+          RUBY
+
+      - name: Validate cask syntax
+        run: ruby -c Casks/rime-desktop.rb
+
+      - name: Commit cask update
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git diff --quiet -- Casks/rime-desktop.rb && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/rime-desktop.rb
+          git commit -m "rime-desktop $(ruby -ne 'puts $1 if /version "([^\"]+)"/' Casks/rime-desktop.rb)"
+          git pull --rebase origin "$DEFAULT_BRANCH"
+          git push origin "HEAD:$DEFAULT_BRANCH"
