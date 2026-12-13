@@ -1,9 +1,9 @@
 cask "rime-desktop" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.6.7"
-  sha256 arm:   "1210b5f37efbb2a888a0b93ea60faa0fe1a7480eac6597bd5d4148317b835d4f",
-         intel: "14cc595790de16bb1003f1f06a99e5c26d869ef22465fbc73aaa5f5b75facb33"
+  version "0.6.8"
+  sha256 arm:   "2f66a3dca45a23f2bb7ddc01d829c6f8dedf48adbe3557ba792881546a1cf954",
+         intel: "88136f63ddff0d3cfad7a8338c5e381aee0d5baa035af16527cd42c3b087fc1a"
 
   url "https://github.com/oodzchen/rime-desktop/releases/download/v#{version}/rime-desktop-v#{version}-macos-#{arch}.dmg"
   name "Rime Desktop"
