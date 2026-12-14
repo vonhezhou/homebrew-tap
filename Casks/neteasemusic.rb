@@ -1,9 +1,9 @@
 cask "neteasemusic" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "3.1.14,3459"
-  sha256 arm:   "fb4c990c7c92451600945441c9a8ecd8b456427b33f93000f5fb21e6fc7d4df5",
-         intel: "facfcc644c6ad931d376294d88d27746a3279d12e5ecb796213bec5423d93395"
+  version "3.1.15,3480"
+  sha256 arm:   "0d8a43895cdc12db0d533402486ed370ead419e52655aa6dd29093f5e6335bb2",
+         intel: "23fc4e31157c539eae95c622d08b3f15427cd14547e25938cfb2df5e5b97002c"
 
   url "https://d1.music.126.net/dmusic/NeteaseCloudMusic_Music_official_#{version.csv.first}.#{version.csv.second}_#{arch}.dmg",
       user_agent: :browser
