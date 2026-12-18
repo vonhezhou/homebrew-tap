@@ -1,6 +1,6 @@
 cask "pink" do
-  version "0.0.2.3,2612021901"
-  sha256 "00062a776e2abc8e6504c149b6931f0e79589e02dc576428419408c4bf84a0c5"
+  version "0.0.2.4,2612162356"
+  sha256 "83cb4a0512fa05a87a80337776e6540f8c0f91aaba6f00f3fe1a94b3ac7bd268"
 
   # 官网生成短期签名地址，使用稳定入口获取安装包。
   url "https://pink.sud.tech/api/download?os=darwin&arch=arm64"
