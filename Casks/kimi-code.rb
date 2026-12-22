@@ -1,7 +1,7 @@
 cask "kimi-code" do
-  version "1.7.1"
+  version "1.7.2"
 
-  sha256 "7c2e254285c6dedfa1b0704363dbe40e046eef224bccf888b4f612f119466c06"
+  sha256 "87e517bef0158cf6da3435ded5c9ab8eb5793014c180d5ec99d393c350b9ebc1"
 
   url "https://code.kimi.com/kimi-code/desktop/binaries/#{version}/KimiCode-#{version}-mac-arm64.dmg"
   name "Kimi Code"
