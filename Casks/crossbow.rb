@@ -1,6 +1,6 @@
 cask "crossbow" do
-  version "0.16.2"
-  sha256 "d599f506f87334f8778eef3972993ec8e55df23c9942763cb453af92fc6cfa05"
+  version "0.16.3"
+  sha256 "28a9392dd53cbfe1581b8c6c6fc9204a04e666fd78872396240966b1a6909ebd"
 
   url "https://github.com/Richard-Zhang1019/Crossbow/releases/download/v#{version}/Crossbow_#{version}_aarch64.dmg"
   name "Crossbow"
