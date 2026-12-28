@@ -1,11 +1,8 @@
 cask "rime-desktop" do
-  arch arm: "aarch64", intel: "x86_64"
+  version "0.7.0"
+  sha256 "35ee09c31edd787eebe2255b1b769d17fcac4c62379b519fd4e3068fc0f66a55"
 
-  version "0.6.8"
-  sha256 arm:   "2f66a3dca45a23f2bb7ddc01d829c6f8dedf48adbe3557ba792881546a1cf954",
-         intel: "88136f63ddff0d3cfad7a8338c5e381aee0d5baa035af16527cd42c3b087fc1a"
-
-  url "https://github.com/oodzchen/rime-desktop/releases/download/v#{version}/rime-desktop-v#{version}-macos-#{arch}.dmg"
+  url "https://github.com/oodzchen/rime-desktop/releases/download/v#{version}/rime-desktop-v#{version}-macos-universal.dmg"
   name "Rime Desktop"
   name "裘钟"
   desc "Graphical configuration tool for Rime input methods"
