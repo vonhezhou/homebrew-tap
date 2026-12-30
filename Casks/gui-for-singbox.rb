@@ -1,13 +1,13 @@
 cask "gui-for-singbox" do
-  version "1.30.0"
+  version "2.0.0-dev"
 
   on_arm do
-    sha256 "b2fb6b8d3ba95e467cc8ed34e0599c8f986d0ee8fa935523c1d5f94569997bda"
+    sha256 "5d04008fae8d5d5bb48b3ed01d7ae02f7952fbed177b176a1d1dc7f2a0a6fffd"
 
     url "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v#{version}/GUI.for.SingBox-darwin-arm64.zip"
   end
   on_intel do
-    sha256 "8610de0d419497f462442b78254e1eb48c90d38998a899f11998f419dd20487f"
+    sha256 "0fe3d4f6e970bf3a57b182dee2ff1b252be4f7a8e452db75ed005cbdcbf04d42"
 
     url "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v#{version}/GUI.for.SingBox-darwin-amd64.zip"
   end
